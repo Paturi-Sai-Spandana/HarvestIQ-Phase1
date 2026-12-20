@@ -563,6 +563,17 @@ Any changes requested by the client will be documented in the decision log and r
 | Approved document version | Pending |
 | Build gate lifted | Pending written approval |
 
+## 14. Team Responsibilities
+
+The Project work is divided among team members, with one named owned for each main area.
+
+| Area | Owner | Responsibilities |
+|---|---|---|
+| Loading | Not assigned | Handle Data loading and integration. |
+| Validation | Not assigned | Validate data accuracy and quality. |
+| Market Data | Not assigned | Manage market data collection and updates. |
+| Dashboard | Not assigned | Develop and Maintain the dashboard. |
+
 ---
 
 **Document Status:** Revised Draft – Submitted for Review  
