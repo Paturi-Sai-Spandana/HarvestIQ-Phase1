@@ -40,3 +40,21 @@ if __name__ == "__main__":
     for path in sorted(Path("data/raw").rglob("*.csv")):
         print("\n", path.name)
         validate(pd.read_csv(path, dtype=str))
+    
+    files = sorted(Path("data/raw").rglob("*.csv"))
+    df = pd.concat([pd.read_csv(p, dtype=str).assign(file=p.name, row=lambda d: d.index + 2)
+                    for p in files], ignore_index=True)
+
+    data_cols = df.columns.drop(["file", "row"])
+    dup = df.duplicated(subset=data_cols, keep="first")     # modati copy unchu
+    test = df["PARTY_NAME"].str.contains(r"test|dummy|sample|trial", case=False, na=False)
+
+    df["reason"] = ""
+    df.loc[dup, "reason"] += "exact duplicate; "
+    df.loc[test, "reason"] += "test row; "
+
+    out = df[dup | test].drop(columns=["PARTY_NAME", "MOBILE", "VILLAGE"])
+    Path("data/processed").mkdir(parents=True, exist_ok=True)
+    out.to_csv("data/processed/set_aside.csv", index=False)
+
+    print("\nduplicates:", dup.sum(), "| test rows:", test.sum(), "| set aside:", len(out))
