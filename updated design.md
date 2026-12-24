@@ -569,10 +569,10 @@ The Project work is divided among team members, with one named owned for each ma
 
 | Area | Owner | Responsibilities |
 |---|---|---|
-| Loading | Not assigned | Handle Data loading and integration. |
-| Validation | Not assigned | Validate data accuracy and quality. |
-| Market Data | Not assigned | Manage market data collection and updates. |
-| Dashboard | Not assigned | Develop and Maintain the dashboard. |
+| Loading | Polimera Lahari | Handle Data loading and integration. |
+| Validation | Paturi Sai Spandana | Validate data accuracy and quality. |
+| Market Data | Muhammed Sajjad C K | Manage market data collection and updates. |
+| Dashboard | Jose Mathew | Develop and Maintain the dashboard. |
 
 ---
 
