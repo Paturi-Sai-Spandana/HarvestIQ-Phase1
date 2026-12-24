@@ -1,0 +1,33 @@
+from pathlib import Path
+import pandas as pd
+def parse_dates(s):
+    out = pd.Series(pd.NaT, index=s.index)       
+    for f in ["%d-%m-%Y", "%Y-%m-%d", "%d/%m/%y", "%d-%b-%y"]:
+        out = out.fillna(pd.to_datetime(s, format=f, errors="coerce"))
+    return out
+RULES = {
+    "UNIT": lambda s: s.isin(["Kg", "Boxes", "Crates"]), 
+    "QTY": lambda s: pd.to_numeric(s, errors="coerce").gt(0),
+    "RATE": lambda s: pd.to_numeric(s, errors="coerce").gt(0),
+    "AMOUNT": lambda s: pd.to_numeric(s, errors="coerce").gt(0),
+    "TXN_DATE": lambda s: parse_dates(s).between("2025-12-01", "2026-11-30"),
+    "PAY_DATE": lambda s: s.isna() | parse_dates(s).notna(),
+        "TYPE": lambda s: s.isin(["Patti", "Sale", "Agent patti", "Collection", "Purchase"]),
+    "VARIETY": lambda s: s.isin(["Royal Delicious", "Royal", "RD", "Delicious",
+                                 "Royal Gala", "Gala", "Galla", "RG", "Red Gold",
+                                 "Golden", "Granny Smith", "Granny", "GS"]),
+    "GRADE": lambda s: s.isin(["Extra Large", "EL", "XL", "Large", "L", "Medium", "M",
+                               "Small", "S", "Extra Small", "ES", "Pittu", "Pitto"]),
+    "MARKET": lambda s: s.isna() | s.isin(["Azadpur", "Delhi Azadpur", "Parala",
+                                           "Bhattakufar", "Shimla (Bhattakufar)",
+                                           "Chandigarh", "CA store", "Society shed"]),
+}
+
+def validate(df):
+    for col, check in RULES.items():
+        print(col, "failed rows:", (~check(df[col])).sum())
+
+if __name__ == "__main__":
+    for path in sorted(Path("data/raw").rglob("*.csv")):
+        print("\n", path.name)
+        validate(pd.read_csv(path, dtype=str))
