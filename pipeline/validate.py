@@ -21,6 +21,15 @@ RULES = {
     "MARKET": lambda s: s.isna() | s.isin(["Azadpur", "Delhi Azadpur", "Parala",
                                            "Bhattakufar", "Shimla (Bhattakufar)",
                                            "Chandigarh", "CA store", "Society shed"]),
+    "TXN_NO": lambda s: s.notna(),
+    "PARTY_CODE": lambda s: s.notna(),
+    "PARTY_NAME": lambda s: s.notna(),
+    "MOBILE": lambda s: s.isna() | s.str.fullmatch(r"\d{10}", na=False),
+    "VILLAGE": lambda s: s.isna() | s.str.strip().ne(""),
+    "REMARKS": lambda s: s.isna() | s.isin(["labour 25/box", "commission 6%", "freight 120/box",
+                                           "hail marks", "scab"]),
+    "FREIGHT": lambda s: s.isna() | s.isin(["110/box", "120", "2.5/kg"]),
+    "COMMISSION": lambda s: s.isna() | s.isin(["5%", "6%", "6"]),
 }
 
 def validate(df):
