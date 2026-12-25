@@ -1,5 +1,6 @@
 from pathlib import Path
 import pandas as pd
+import pandera.pandas as pa
 def parse_dates(s):
     out = pd.Series(pd.NaT, index=s.index)       
     for f in ["%d-%m-%Y", "%Y-%m-%d", "%d/%m/%y", "%d-%b-%y"]:
@@ -32,9 +33,22 @@ RULES = {
     "COMMISSION": lambda s: s.isna() | s.isin(["5%", "6%", "6"]),
 }
 
-def validate(df):
-    for col, check in RULES.items():
-        print(col, "failed rows:", (~check(df[col])).sum())
+WARN_ONLY = {"PARTY_CODE"}   # count chesthundi, run aapadu
+
+def validate(df, name="data"):
+    stop = []
+    for col, rule in RULES.items():
+        schema = pa.DataFrameSchema({col: pa.Column(checks=pa.Check(rule, ignore_na=False), nullable=True)})
+        try:
+            schema.validate(df, lazy=True)
+            n = 0
+        except pa.errors.SchemaErrors as e:
+            n = len(e.failure_cases)
+        print(col, "failed rows:", n)
+        if n and col not in WARN_ONLY:
+            stop.append(col)
+    if stop:
+        raise SystemExit(f"{name}: checks failed for {stop}. Run stopped.")
 
 if __name__ == "__main__":
     for path in sorted(Path("data/raw").rglob("*.csv")):
