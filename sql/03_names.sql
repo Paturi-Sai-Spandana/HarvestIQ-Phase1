@@ -14,7 +14,7 @@ SELECT *,
     ELSE MARKET
   END AS market_clean,
   CASE
-    WHEN GRADE IN ('Extra Large', 'EL') THEN 'EL'
+    WHEN GRADE IN ('Extra Large', 'EL', 'XL') THEN 'EL'   -- client confirmed 25 Dec
     WHEN GRADE IN ('Large', 'L') THEN 'L'
     WHEN GRADE IN ('Medium', 'M') THEN 'M'
     WHEN GRADE IN ('Small', 'S') THEN 'S'
