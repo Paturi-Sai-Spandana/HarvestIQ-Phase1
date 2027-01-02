@@ -5,3 +5,7 @@ __pycache__/
 data/raw/
 data/processed/
 logs/
+# Local database
+database/
+*.duckdb
+*.duckdb.wal
