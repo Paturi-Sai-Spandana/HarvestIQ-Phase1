@@ -2,6 +2,8 @@ import csv
 import hashlib
 import duckdb
 from pathlib import Path
+import pandas as pd
+from validate import validate
 
 # Project folders
 raw_folder = Path("data/raw")
@@ -9,7 +11,7 @@ database_folder = Path("database")
 logs_folder = Path("logs")
 
 # Find all monthly CSV files
-files = sorted(raw_folder.glob("*.csv"))
+files = sorted(raw_folder.rglob("*.csv"))
 
 if len(files) != 12:
     raise ValueError(f"Expected 12 files, found {len(files)}")
@@ -20,7 +22,7 @@ db = duckdb.connect("database/harvestiq.duckdb")
 results = []
 
 for file in files:
-
+    validate(pd.read_csv(file, dtype=str), file.name)
     # 1. Calculate checksum before loading
     checksum_before = hashlib.sha256(
         file.read_bytes()
